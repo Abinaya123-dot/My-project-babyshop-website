@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BabyZone - Home</title>
+<style>
+/* --- Reset & Base --- */
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}
+body{background:#f4f4f9;color:#333;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{cursor:pointer;}
+
+/* --- Top Banner --- */
+.top-banner{
+  background:#FFD700;
+  text-align:center;
+  padding:10px;
+  font-weight:bold;
+  position:relative;
+}
+.top-banner .shop-now{
+  margin-left:15px;
+  padding:6px 12px;
+  background:#FF69B4;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.top-banner .shop-now:hover{
+  background:#ff1493;
+}
+
+/* --- Navbar --- */
+.navbar{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:15px 30px;box-shadow:0 2px 5px rgba(0,0,0,0.1);flex-wrap:wrap;}
+.logo{display:flex;align-items:center;font-size:22px;font-weight:bold;color:#FF69B4;}
+.logo img{height:40px;margin-right:10px;}
+.search-bar{display:flex;align-items:center;gap:5px;margin:10px 0;}
+.search-bar input{padding:6px 10px;border:1px solid #ccc;border-radius:4px;}
+.search-bar button{padding:6px 10px;border:none;background:#FFD700;border-radius:4px;}
+nav ul{display:flex;gap:20px;list-style:none;align-items:center;flex-wrap:wrap;}
+nav ul li{position:relative;}
+nav ul li a.active{color:#FF69B4;font-weight:bold;}
+
+/* --- Category Navbar --- */
+.category-navbar{background:#FF69B4;padding:10px 20px;}
+.category-navbar ul{display:flex;gap:15px;list-style:none;justify-content:center;flex-wrap:wrap;}
+.category-navbar ul li a{color:#fff;font-weight:500;}
+.category-navbar ul li a:hover{text-decoration:underline;}
+
+/* --- Slideshow --- */
+.slideshow{position:relative;width:100%;max-height:400px;overflow:hidden;margin-top:10px;}
+.slide-item{position:relative;}
+.slides{width:100%;height:400px;object-fit:contain;}
+.slide-content{
+  position:absolute;
+  top:20%;
+  left:10%;
+  color:#fff;
+  background:rgba(0,0,0,0.4);
+  padding:15px 20px;
+  border-radius:10px;
+}
+.slide-content h2{font-size:32px;margin-bottom:10px;color:#FFD700;}
+.slide-content p{font-size:18px;margin-bottom:10px;}
+.shop-now-slide{
+  padding:10px 10px;
+  background:#FF69B4;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.shop-now-slide:hover{background:#ff1493;}
+.dots{text-align:center;position:absolute;bottom:15px;width:100%;}
+.dots span{cursor:pointer;height:12px;width:12px;margin:0 4px;background:#bbb;border-radius:50%;display:inline-block;}
+.dots span.active{background:#FF69B4;}
+
+/* --- Sections --- */
+.categories{padding:20px;}
+.categories h2{margin-bottom:15px;color:#FF69B4;}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;}
+.product-card{background:#fff;padding:15px;border-radius:10px;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,0.1);transition:0.3s;}
+.product-card:hover{transform:translateY(-5px);}
+.product-card img{width:100%;border-radius:8px;margin-bottom:10px;}
+.product-card h4{margin-bottom:8px;}
+.product-card .price{font-weight:bold;margin-bottom:8px;}
+.product-card button{background:#FFD700;border:none;padding:8px 12px;cursor:pointer;border-radius:5px;}
+.product-card button:hover{background:#ffcc00;}
+
+/* --- Brands --- */
+.brands{padding:20px;background:#fff;text-align:center;}
+.brands h2{margin-bottom:15px;color:#FF69B4;}
+.brand-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;}
+.brand-logos img{width:120px;height:auto;object-fit:contain;}
+
+/* --- Customers --- */
+.customers{padding:20px;}
+.customers h2{margin-bottom:15px;color:#FF69B4;text-align:center;}
+.customer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;}
+.customer-card{background:#fff;padding:15px;border-radius:10px;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+.customer-card img{width:80px;height:80px;border-radius:50%;margin-bottom:10px;}
+.like-btn,.unlike-btn{cursor:pointer;font-size:20px;margin:0 8px;}
+.like-btn:hover{color:green;}
+.unlike-btn:hover{color:red;}
+
+/* --- Modals --- */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center;z-index:1000;}
+.modal-content{background:#fff;padding:25px;border-radius:10px;width:320px;text-align:center;position:relative;}
+.modal-content h2{margin-bottom:15px;color:#FF69B4;}
+.modal-content input{width:90%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:5px;}
+.modal-content button{width:100%;background:#FFD700;border:none;padding:10px;margin-top:10px;cursor:pointer;border-radius:5px;}
+.modal-content button:hover{background:#ffcc00;}
+.close{position:absolute;right:15px;top:10px;font-size:20px;cursor:pointer;}
+
+/* --- Footer --- */
+footer{background:#FF69B4;color:#fff;padding:40px 20px;}
+footer h3{margin-bottom:10px;}
+footer ul{list-style:none;padding:0;line-height:2;}
+footer a{color:#fff;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+footer .flex-container{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;}
+footer .social-icons a{font-size:24px;margin-right:15px;color:#fff;}
+footer .social-icons a:hover{color:#FFD700;}
+
+/* --- Responsive --- */
+@media(max-width:768px){
+  .navbar{flex-direction:column;align-items:flex-start;}
+  nav ul{gap:10px;}
+  .category-navbar ul{flex-direction:column;align-items:center;}
+  .slides{height:250px;}
+  .slide-content{top:20%;left:5%;padding:15px 20px;}
+  footer .flex-container{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- Top Banner -->
+<div class="top-banner">
+  😊 Autumn Winter 2025 is here! Dress your little one in soft, breathable fabrics!
+  <button class="shop-now">Shop Now</button>
+</div>
+
+<!-- Navbar -->
+<header class="navbar">
+  <div class="logo"><img src="images/logo.png" alt="logo"> BabyZone</div>
+  <div class="search-bar">
+    <input type="text" id="searchBox" placeholder="Search products...">
+    <button class="mic">🎤</button>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="forum.html">Forum</a></li>
+      <li><a href="parenting classes.html">Parenting Classes</a></li>
+      <li><a href="#" id="loginBtn">Login</a></li>
+      <li><a href="#" id="registerBtn">Register</a></li>
+      <li><a href="#">Cart 🛒 <span class="cart-count">0</span></a></li>
+      <li id="welcomeUser" style="display:none;font-weight:bold;"></li>
+      <li><a href="#" id="logoutBtn" style="display:none;">Logout</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Category Navbar -->
+<div class="category-navbar">
+  <ul>
+    <li><a href="all-categories.html">All Category</a></li>
+    <li><a href="baby-fashion.html">Baby Fashion</a></li>
+    <li><a href="toys.html">Toys</a></li>
+    <li><a href="footwear.html">Footwear</a></li>
+    <li><a href="moms-baby-care.html">Moms & Baby Care</a></li>
+    <li><a href="furniture-bedding.html">Furniture & Bedding</a></li>
+    <li><a href="rental-services.html">Rental Services</a></li>
+  </ul>
+</div>
+
+<!-- Slideshow -->
+<div class="slideshow">
+  <div class="slide-item">
+    <img class="slides" src="images/slide1.jpg" alt="Slide 1">
+    <div class="slide-content">
+      <h2>Flat 50% Off!</h2>
+      <p>Discover amazing deals at BabyZone!</p>
+      <button class="shop-now-slide">Shop Now</button>
+    </div>
+  </div>
+  <div class="slide-item">
+    <img class="slides" src="images/bed3.jpg" alt="Slide 2">
+    <div class="slide-content">
+      <h2>Flat 50% Off!</h2>
+      <p>Exclusive baby fashion at BabyZone!</p>
+      <button class="shop-now-slide">Shop Now</button>
+    </div>
+  </div>
+  <div class="slide-item">
+    <img class="slides" src="images/slide2.jpg" alt="Slide 3">
+    <div class="slide-content">
+      <h2>Flat 50% Off!</h2>
+      <p>Comfort & care products for your baby!</p>
+      <button class="shop-now-slide">Shop Now</button>
+    </div>
+  </div>
+  <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+</div>
+
+<!-- New Arrivals -->
+<section class="categories" id="productSection">
+  <h2>✨ New Arrivals</h2>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- Top Selling -->
+<section class="categories">
+  <h2>🔥 Top Selling</h2>
+  <div class="product-grid" id="topSellingGrid"></div>
+</section>
+
+<!-- All Categories Products -->
+<section class="categories">
+  <h2>All Categories</h2>
+  <div class="product-grid" id="allProductsGrid">
+    <div class="product-card" data-category="Baby Fashion">
+      <img src="images/dress1.jpg" alt="Girls Dress">
+      <h4>Girls Dress Set</h4>
+      <p class="price">₹999</p>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+    <div class="product-card" data-category="Toys">
+      <img src="images/toy2.webp" alt="Teddy Bear">
+      <h4>Soft Teddy Bear</h4>
+      <p class="price">₹499</p>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+    <div class="product-card" data-category="Footwear">
+      <img src="images/shoe1.webp" alt="Booties">
+      <h4>Baby Booties</h4>
+      <p class="price">₹299</p>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+    <div class="product-card" data-category="Moms & Baby Care">
+      <img src="images/mom1.jpg" alt="Bottle">
+      <h4>Feeding Bottle</h4>
+      <p class="price">₹399</p>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+    <div class="product-card" data-category="Furniture & Bedding">
+      <img src="images/bed2.jpg" alt="Crib">
+      <h4>Baby Crib</h4>
+      <p class="price">₹6999</p>
+      <button class="buy-btn">Buy Now</button>
+    </div>
+    <div class="product-card" data-category="Rental Services">
+      <img src="images/bed5.webp" alt="Stroller">
+      <h4>Stroller Rental</h4>
+      <p class="price">₹499/day</p>
+      <button class="rent-btn">Rent Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- Brands -->
+<section class="brands">
+  <h2>🏆 Top Brands</h2>
+  <div class="brand-logos">
+    <img src="images/diaper3.webp" alt="Huggies">
+    <img src="images/diaper2.png" alt="Pampers">
+    <img src="images/diaper1.jpg" alt="Fisher-Price">
+  </div>
+</section>
+
+<!-- Customers -->
+<section class="customers">
+  <h2>💖 Happy Customers</h2>
+  <div class="customer-grid" id="customerGrid"></div>
+</section>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Login</h2>
+    <input type="text" id="loginUser" placeholder="Username">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button id="loginSubmit">Login</button>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div id="registerModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Register</h2>
+    <input type="text" id="registerUser" placeholder="Username">
+    <input type="email" id="registerEmail" placeholder="Email">
+    <input type="password" id="registerPass" placeholder="Password">
+    <button id="registerSubmit">Register</button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="flex-container">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <img src="images/logo.png" alt="Logo" style="height:50px;">
+        <span style="font-size:20px;font-weight:bold;">BabyZone</span>
+      </div>
+      <p>123 Baby Street,<br>Chennai, Tamilnadu, 635109<br>Phone: +91-9876543210<br>Email: info@babyzone.com</p>
+    </div>
+    <div>
+      <h3>Top Categories</h3>
+      <ul>
+        <li><a href="all-categories.html">All Category</a></li>
+        <li><a href="baby-fashion.html">Baby Fashion</a></li>
+        <li><a href="toys.html">Toys</a></li>
+        <li><a href="footwear.html">Footwear</a></li>
+        <li><a href="moms-baby-care.html">Moms & Baby Care</a></li>
+        <li><a href="furniture-bedding.html">Furniture & Bedding</a></li>
+        <li><a href="rental-services.html">Rental Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Customer Support</h3>
+      <ul>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#">🔵</a>
+        <a href="#">🐦</a>
+        <a href="#">📸</a>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:30px;font-size:14px;">
+    &copy; 2025 BabyZone. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+// --- Product Data ---
+const newArrivals = [
+  {name:"Baby Winter Jacket", price:"₹1,499", img:"images/dress3.jpg"},
+  {name:"Stylish Baby Shoes", price:"₹799", img:"images/shoe4.webp"},
+  {name:"Mini Toy ", price:"₹399", img:"images/toy4.webp"},
+  {name:"Soft Baby Bed", price:"₹699", img:"images/bed1.jpg"},
+  {name:"Woolen Baby Cap", price:"₹249", img:"images/mom4.png"},
+  {name:"Safe Teething Ring", price:"₹199", img:"images/mom5.png"}
+];
+const topSelling = [
+  {name:"Classic Onesie", price:"₹599", img:"images/mom1.jpg"},
+  {name:"Wooden Rocking Horse", price:"₹1,999", img:"images/toy5.jpg"},
+  {name:"Cute Baby Shoes", price:"₹499", img:"images/shoe1.webp"},
+  {name:"Baby Carrier", price:"₹1,299", img:"images/bed1.jpg"}
+];
+const customers = [
+  {name:"A", review:"Great quality and fast delivery!", img:"images/review1.webp"},
+  {name:"B", review:"My baby loves the toys. Highly recommended!", img:"images/review2.jpg"},
+  {name:"C", review:"Affordable and stylish clothes.", img:"images/review3.jpg"}
+];
+
+// Render Products
+function renderProducts(products, containerId){
+  const container = document.getElementById(containerId);
+  if(!container) return;
+  container.innerHTML = "";
+  products.forEach(p=>{
+    const card = document.createElement('div');
+    card.className="product-card";
+    card.innerHTML=`<img src="${p.img}" alt="${p.name}">
+                    <h4>${p.name}</h4>
+                    <p class="price">${p.price}</p>
+                    <button class="buy-btn">Buy Now</button>`;
+    container.appendChild(card);
+  });
+}
+renderProducts(newArrivals,"productGrid");
+renderProducts(topSelling,"topSellingGrid");
+
+// Render Customers
+const customerGrid=document.getElementById('customerGrid');
+if(customerGrid){
+  customers.forEach(c=>{
+    const card=document.createElement('div');
+    card.className="customer-card";
+    card.innerHTML=`<img src="${c.img}" alt="${c.name}">
+                    <p>“${c.review}”</p>
+                    <span class="like-btn">👍</span>
+                    <span class="unlike-btn">👎</span>`;
+    customerGrid.appendChild(card);
+  });
+}
+
+// Cart
+const cartCount=document.querySelector('.cart-count');
+document.addEventListener('click', e=>{
+  if(e.target.classList.contains('buy-btn') || e.target.classList.contains('rent-btn')){
+    window.location.href = "contact.html";
+    cartCount.textContent=parseInt(cartCount.textContent)+1;
+  }
+});
+
+// Shop Now button click
+document.querySelector('.shop-now')?.addEventListener('click', ()=>{ window.location.href = "all-categories.html"; });
+
+// Login/Register
+let currentUser='';
+const loginModal=document.getElementById('loginModal');
+const registerModal=document.getElementById('registerModal');
+document.getElementById('loginBtn')?.addEventListener('click', e=>{ e.preventDefault(); loginModal.style.display='flex'; });
+document.getElementById('registerBtn')?.addEventListener('click', e=>{ e.preventDefault(); registerModal.style.display='flex'; });
+document.querySelectorAll('.close').forEach(btn=>btn.onclick=()=>{ loginModal.style.display='none'; registerModal.style.display='none'; });
+window.onclick=e=>{ if(e.target==loginModal) loginModal.style.display='none'; if(e.target==registerModal) registerModal.style.display='none'; }
+document.getElementById('loginSubmit')?.addEventListener('click', ()=>{
+  const user=document.getElementById('loginUser').value;
+  if(user){ currentUser=user; showWelcome(); loginModal.style.display='none'; }
+});
+document.getElementById('registerSubmit')?.addEventListener('click', ()=>{
+  const user=document.getElementById('registerUser').value;
+  if(user){ currentUser=user; showWelcome(); registerModal.style.display='none'; }
+});
+function showWelcome(){
+  document.getElementById('welcomeUser').textContent='Welcome, '+currentUser;
+  document.getElementById('welcomeUser').style.display='inline';
+  document.getElementById('logoutBtn').style.display='inline';
+  document.getElementById('loginBtn').style.display='none';
+  document.getElementById('registerBtn').style.display='none';
+}
+document.getElementById('logoutBtn')?.addEventListener('click', ()=>{
+  currentUser='';
+  document.getElementById('welcomeUser').style.display='none';
+  document.getElementById('logoutBtn').style.display='none';
+  document.getElementById('loginBtn').style.display='inline';
+  document.getElementById('registerBtn').style.display='inline';
+});
+
+// Search
+const searchBox=document.getElementById('searchBox');
+searchBox?.addEventListener('keyup',()=>filterProducts(searchBox.value));
+function filterProducts(query){
+  query=query.toLowerCase();
+  document.querySelectorAll('.product-grid .product-card').forEach(card=>{
+    const name=card.querySelector('h4').textContent.toLowerCase();
+    card.style.display=name.includes(query)?'block':'none';
+  });
+}
+
+// Mic Simulation
+document.querySelector('.mic')?.addEventListener('click', ()=>{
+  const query=prompt("What product are you looking for?");
+  if(query){ searchBox.value=query; filterProducts(query); }
+});
+
+// Slideshow
+let slideIndex=0;
+const slides=document.getElementsByClassName("slide-item");
+const dots=document.getElementsByClassName("dot");
+function showSlides(){
+  for(let i=0;i<slides.length;i++) slides[i].style.display="none";
+  slideIndex++;
+  if(slideIndex>slides.length) slideIndex=1;
+  slides[slideIndex-1].style.display="block";
+  for(let i=0;i<dots.length;i++) dots[i].classList.remove("active");
+  if(dots[slideIndex-1]) dots[slideIndex-1].classList.add("active");
+  setTimeout(showSlides,4000);
+}
+showSlides();
+
+// Shop Now buttons on slides
+document.querySelectorAll('.shop-now-slide').forEach(btn=>{
+  btn.addEventListener('click', ()=>{ window.location.href='all-categories.html'; });
+});
+
+// Customer Like/Unlike
+document.addEventListener('click', e=>{
+  if(e.target.classList.contains('like-btn')) alert("Thanks for liking this review!");
+  if(e.target.classList.contains('unlike-btn')) alert("We appreciate your feedback!");
+});
+</script>
+</body>
+</html>

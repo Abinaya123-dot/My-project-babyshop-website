@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BabyZone - Forum & Blog</title>
+<style>
+/* --- Reset & Base --- */
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}
+body{background:#f4f4f9;color:#333;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{cursor:pointer;}
+/* --- Top Banner --- */
+.top-banner{
+  background:#FFD700;
+  text-align:center;
+  padding:10px;
+  font-weight:bold;
+  position:relative;
+}
+.top-banner .shop-now{
+  margin-left:15px;
+  padding:6px 12px;
+  background:#FF69B4;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.top-banner .shop-now:hover{
+  background:#ff1493;
+}
+/* --- Navbar --- */
+.navbar{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:15px 30px;box-shadow:0 2px 5px rgba(0,0,0,0.1);flex-wrap:wrap;}
+.logo{display:flex;align-items:center;font-size:22px;font-weight:bold;color:#FF69B4;}
+.logo img{height:40px;margin-right:10px;}
+.search-bar{display:flex;align-items:center;gap:5px;margin:10px 0;}
+.search-bar input{padding:6px 10px;border:1px solid #ccc;border-radius:4px;}
+.search-bar button{padding:6px 10px;border:none;background:#FFD700;border-radius:4px;}
+nav ul{display:flex;gap:20px;list-style:none;align-items:center;flex-wrap:wrap;}
+nav ul li{position:relative;}
+nav ul li a.active{color:#FF69B4;font-weight:bold;}
+
+/* --- Category Navbar --- */
+.category-navbar{background:#FF69B4;padding:10px 20px;}
+.category-navbar ul{display:flex;gap:15px;list-style:none;justify-content:center;flex-wrap:wrap;}
+.category-navbar ul li a{color:#fff;font-weight:500;}
+.category-navbar ul li a:hover{text-decoration:underline;}
+
+/* --- Forum Section --- */
+.forum-section{max-width:1200px;margin:40px auto;padding:0 20px;}
+.forum-section h2{color:#FF69B4;margin-bottom:30px;text-align:center;}
+.forum-boxes{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+.forum-box{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);width:250px;text-align:center;}
+.forum-box img{width:100%;border-radius:10px;margin-bottom:15px;}
+.forum-box h3{color:#FF69B4;margin-bottom:10px;}
+.forum-box p{margin-bottom:15px;}
+.forum-box button{background:#FF69B4;color:#fff;padding:10px 15px;border:none;border-radius:6px;font-size:14px;cursor:pointer;}
+
+/* --- Blog Section --- */
+.blog-section{max-width:1200px;margin:60px auto;padding:0 20px;}
+.blog-section h2{color:#FF69B4;margin-bottom:30px;text-align:center;}
+.blog-boxes{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+.blog-box{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);width:calc(50% - 20px);display:flex;gap:20px;align-items:center;}
+.blog-box img{width:150px;border-radius:10px;}
+.blog-box-content h3{color:#FF69B4;margin-bottom:10px;}
+.blog-box-content p{margin-bottom:10px;}
+.blog-box-content button{background:#FFD700;color:#fff;padding:8px 12px;border:none;border-radius:6px;font-size:14px;cursor:pointer;}
+
+/* --- Footer --- */
+footer{background:#FF69B4;color:#fff;padding:40px 20px;}
+footer h3{margin-bottom:10px;}
+footer ul{list-style:none;padding:0;line-height:2;}
+footer a{color:#fff;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+footer .flex-container{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;}
+footer .social-icons a{font-size:24px;margin-right:15px;color:#fff;}
+footer .social-icons a:hover{color:#FFD700;}
+
+/* --- Responsive --- */
+@media(max-width:768px){
+  .navbar{flex-direction:column;align-items:flex-start;}
+  nav ul{gap:10px;}
+  .category-navbar ul{flex-direction:column;align-items:center;}
+  .forum-boxes, .blog-boxes{flex-direction:column;align-items:center;}
+  .blog-box{width:100%;flex-direction:column;align-items:center;text-align:center;}
+  .blog-box img{width:100%;max-width:300px;}
+}
+</style>
+</head>
+<body>
+<!-- Top Banner -->
+<div class="top-banner">
+   💬 Join the conversation! Share tips, ask questions, and connect with other parents on BabyZone Forum! 
+  <button class="shop-now">Shop Now</button>
+</div>
+<!-- Navbar -->
+<header class="navbar">
+  <div class="logo"><img src="images/logo.png" alt="logo"> BabyZone</div>
+  <div class="search-bar">
+    <input type="text" id="searchBox" placeholder="Search products...">
+    <button class="mic">🎤</button>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="forum.html" class="active">Forum</a></li>
+      <li><a href="parenting classes.html">Parenting Classes</a></li>
+      <li><a href="#" id="loginBtn">Login</a></li>
+      <li><a href="#" id="registerBtn">Register</a></li>
+      <li><a href="#" id="welcomeUser" style="display:none;font-weight:bold;"></a></li>
+      <li><a href="#" id="logoutBtn" style="display:none;">Logout</a></li>
+      <li><a href="#">Cart 🛒 <span class="cart-count">0</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Category Navbar -->
+<div class="category-navbar">
+  <ul>
+    <li><a href="all-categories.html">All Category</a></li>
+    <li><a href="baby-fashion.html">Baby Fashion</a></li>
+    <li><a href="toys.html">Toys</a></li>
+    <li><a href="footwear.html">Footwear</a></li>
+    <li><a href="moms-baby-care.html">Moms & Baby Care</a></li>
+    <li><a href="furniture-bedding.html">Furniture & Bedding</a></li>
+    <li><a href="rental-services.html">Rental Services</a></li>
+  </ul>
+</div>
+
+<!-- Forum Section -->
+<section class="forum-section">
+  <h2>Join Our Forum</h2>
+  <div class="forum-boxes">
+    <div class="forum-box">
+      <img src="images/mom3.jpg" alt="Pregnancy">
+      <h3>Pregnancy</h3>
+      <p>Join the forum to ask questions and share your pregnancy experiences.</p>
+      <button onclick="alert('Joined Pregnancy Forum')">Join Forum</button>
+    </div>
+    <div class="forum-box">
+      <img src="images/review3.jpg" alt="Parenting">
+      <h3>Parenting</h3>
+      <p>Discuss parenting tips, challenges, and share experiences.</p>
+      <button onclick="alert('Joined Parenting Forum')">Join Forum</button>
+    </div>
+    <div class="forum-box">
+      <img src="images/about1.jpg" alt="Childcare">
+      <h3>Childcare</h3>
+      <p>Ask questions and get advice on childcare routines and tips.</p>
+      <button onclick="alert('Joined Childcare Forum')">Join Forum</button>
+    </div>
+    <div class="forum-box">
+      <img src="images/review2.jpg" alt="Product Review">
+      <h3>Product Review</h3>
+      <p>Share reviews of baby products and get recommendations.</p>
+      <button onclick="alert('Joined Product Review Forum')">Join Forum</button>
+    </div>
+  </div>
+</section>
+
+<!-- Blog Section -->
+<section class="blog-section">
+  <h2>Our Blog</h2>
+  <div class="blog-boxes">
+    <div class="blog-box">
+      <img src="images/blog.webp" alt="Rainbow Baby Story">
+      <div class="blog-box-content">
+        <h3>The Story of My Rainbow Baby</h3>
+        <p>Discover the journey of hope, love, and new beginnings after loss.</p>
+        <button onclick="alert('Read More about Rainbow Baby')">Read More</button>
+      </div>
+    </div>
+    <div class="blog-box">
+      <img src="images/bed3.jpg" alt="Baby Dry Skin">
+      <div class="blog-box-content">
+        <h3>Baby Dry Skin</h3>
+        <p>Learn tips to protect your baby’s skin from dryness and irritation.</p>
+        <button onclick="alert('Read More about Baby Dry Skin')">Read More</button>
+      </div>
+    </div>
+    <div class="blog-box">
+      <img src="images/about1.jpg" alt="Reasons for Baby">
+      <div class="blog-box-content">
+        <h3>Reasons for Baby Crying</h3>
+        <p>Understand why babies cry and how to soothe them effectively.</p>
+        <button onclick="alert('Read More about Baby Crying Reasons')">Read More</button>
+      </div>
+    </div>
+    <div class="blog-box">
+      <img src="images/review1.webp" alt="Harina for Babies">
+      <div class="blog-box-content">
+        <h3>Harina for Babies</h3>
+        <p>Benefits and tips for feeding Harina to your little one.</p>
+        <button onclick="alert('Read More about Harina for Babies')">Read More</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="flex-container">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <img src="images/logo.png" alt="Logo" style="height:50px;">
+        <span style="font-size:20px;font-weight:bold;">BabyZone</span>
+      </div>
+      <p>123 Baby Street,<br>Chennai, Tamilnadu, 635109<br>Phone: +91-9876543210<br>Email: info@babyzone.com</p>
+    </div>
+    <div>
+      <h3>Top Categories</h3>
+      <ul>
+        <li><a href="all-categories.html">All</a></li>
+        <li><a href="baby-fashion.html">Baby Fashion</a></li>
+        <li><a href="toys.html">Toys</a></li>
+        <li><a href="footwear.html">Footwear</a></li>
+        <li><a href="moms-baby-care.html">Moms & Baby Care</a></li>
+        <li><a href="furniture-bedding.html">Furniture & Bedding</a></li>
+        <li><a href="rental-services.html">Rental Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Customer Support</h3>
+      <ul>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#">🔵</a>
+        <a href="#">🐦</a>
+        <a href="#">📸</a>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:30px;font-size:14px;">
+    &copy; 2025 BabyZone. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+// Mic Simulation
+document.querySelector('.mic')?.addEventListener('click', ()=> {
+  const query=prompt("What product are you looking for?");
+  if(query){ document.getElementById('searchBox').value=query; }
+});
+
+// Login/Logout Logic
+let username = localStorage.getItem('username');
+function updateLoginStatus(){
+  if(username){
+    document.getElementById('loginBtn').style.display='none';
+    document.getElementById('registerBtn').style.display='none';
+    document.getElementById('welcomeUser').style.display='inline';
+    document.getElementById('welcomeUser').innerText=`Welcome, ${username}`;
+    document.getElementById('logoutBtn').style.display='inline';
+  } else {
+    document.getElementById('loginBtn').style.display='inline';
+    document.getElementById('registerBtn').style.display='inline';
+    document.getElementById('welcomeUser').style.display='none';
+    document.getElementById('logoutBtn').style.display='none';
+  }
+}
+updateLoginStatus();
+
+// Simulated Login/Register
+document.getElementById('loginBtn').addEventListener('click', ()=> {
+  let user = prompt("Enter username to login:");
+  if(user){ localStorage.setItem('username', user); username=user; updateLoginStatus(); }
+});
+document.getElementById('registerBtn').addEventListener('click', ()=> {
+  let user = prompt("Enter username to register:");
+  if(user){ localStorage.setItem('username', user); username=user; updateLoginStatus(); }
+});
+document.getElementById('logoutBtn').addEventListener('click', ()=> {
+  localStorage.removeItem('username'); username=null; updateLoginStatus();
+});
+</script>
+
+</body>
+</html>

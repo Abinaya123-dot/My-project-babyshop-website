@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BabyZone - Baby Fashion</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}
+body{background:#f4f4f9;color:#333;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{cursor:pointer;}
+/* --- Top Banner --- */
+.top-banner{
+  background:#FFD700;
+  text-align:center;
+  padding:10px;
+  font-weight:bold;
+  position:relative;
+}
+.top-banner .shop-now{
+  margin-left:15px;
+  padding:6px 12px;
+  background:#FF69B4;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.top-banner .shop-now:hover{
+  background:#ff1493;
+}
+/* --- Navbar --- */
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+.navbar .logo{font-weight:bold;font-size:20px;display:flex;align-items:center;gap:10px;}
+.navbar .logo img{height:40px;margin-right:10px;}
+.navbar .search-bar{flex:1;margin:0 20px;display:flex;}
+.search-bar input{flex:1;padding:6px;border:1px solid #ccc;border-radius:5px 0 0 5px;}
+.search-bar .mic{padding:6px 10px;border:1px solid #ccc;border-left:none;border-radius:0 5px 5px 0;background:#f9f9f9;}
+.navbar nav ul{display:flex;gap:15px;align-items:center;}
+.navbar nav ul li a{padding:6px 10px;border-radius:5px;}
+.navbar nav ul li a.active,.navbar nav ul li a:hover{background:#FF69B4;color:#fff;}
+
+/* --- Category Navbar --- */
+.category-navbar{background:#FF69B4;padding:10px 20px;}
+.category-navbar ul{display:flex;gap:15px;list-style:none;justify-content:center;flex-wrap:wrap;position:relative;}
+.category-navbar ul li a{color:#fff;}
+.category-navbar ul li a:hover{text-decoration:underline;}
+
+/* --- Layout --- */
+.container{display:flex;gap:20px;padding:20px;}
+.sidebar{width:250px;background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+.sidebar h3{margin:15px 0 8px;color:#FF69B4;font-size:16px;}
+.sidebar label{display:block;margin:6px 0;cursor:pointer;}
+.sidebar input{margin-right:6px;}
+
+.main-content{flex:1;}
+.sort-bar{display:flex;justify-content:flex-end;margin-bottom:15px;}
+.sort-bar select{padding:6px 10px;border:1px solid #ccc;border-radius:5px;}
+
+/* --- Products --- */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;}
+.product-card{background:#fff;padding:15px;border-radius:10px;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,0.1);transition:0.3s;}
+.product-card:hover{transform:translateY(-5px);}
+.product-card img{width:100%;border-radius:8px;margin-bottom:10px;}
+.product-card h4{margin-bottom:8px;}
+.product-meta{font-size:14px;color:#555;margin:4px 0;}
+.color-dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-left:5px;vertical-align:middle;}
+.product-card button{margin:5px 3px;padding:8px 12px;border:none;border-radius:5px;}
+.buy-btn{background:#FFD700;}
+.cart-btn{background:#FF69B4;color:#fff;}
+.buy-btn:hover{background:#ffcc00;}
+.cart-btn:hover{background:#ff1493;}
+
+/* --- Footer --- */
+footer{background:#FF69B4;color:#fff;padding:30px 20px;}
+footer .flex-container{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;}
+footer h3{margin-bottom:10px;color:#FFD700;}
+footer ul li{margin:5px 0;}
+footer ul li a{color:#fff;}
+footer ul li a:hover{text-decoration:underline;}
+.social-icons a{margin-right:10px;font-size:20px;}
+
+/* --- Responsive --- */
+@media(max-width:768px){
+  .container{flex-direction:column;}
+  .sidebar{width:100%;}
+  .navbar{flex-wrap:wrap;}
+  .search-bar{margin:10px 0;width:100%;}
+}
+</style>
+</head>
+<body>
+<!-- Top Banner -->
+<div class="top-banner">
+   👶 Dress your little one in style! Explore our **Autumn Winter 2025 Collection**! 
+  <button class="shop-now">Shop Now</button>
+</div>
+<!-- Navbar -->
+<header class="navbar">
+  <div class="logo"><img src="images/logo.png" alt="logo"> BabyZone</div>
+  <div class="search-bar">
+    <input type="text" id="searchBox" placeholder="Search products...">
+    <button class="mic">🎤</button>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="forum.html">Forum</a></li>
+      <li><a href="parenting classes.html">Parenting Classes</a></li>
+      <li><a href="#" id="loginBtn">Login</a></li>
+      <li><a href="#" id="registerBtn">Register</a></li>
+      <li><a href="#">Cart 🛒 <span class="cart-count">0</span></a></li>
+      <li id="welcomeUser" style="display:none;font-weight:bold;"></li>
+      <li><a href="#" id="logoutBtn" style="display:none;">Logout</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Category Navbar -->
+<div class="category-navbar">
+  <ul>
+    
+    <li><a href="all-categories.html">All Category</a></li>
+    <li><a href="baby-fashion.html" style="font-weight:bold;">Baby Fashion</a></li>
+    <li><a href="toys.html">Toys</a></li>
+    <li><a href="footwear.html">Footwear</a></li>
+    <li><a href="moms-baby-care.html">Moms & Baby Care</a></li>
+    <li><a href="furniture-bedding.html">Furniture & Bedding</a></li>
+    <li><a href="rental-services.html">Rental Services</a></li>
+  </ul>
+</div>
+
+<!-- Main Layout -->
+<div class="container">
+  <aside class="sidebar">
+    <h3>Gender</h3>
+    <label><input type="checkbox" value="boy">Boy</label>
+    <label><input type="checkbox" value="girl">Girl</label>
+    <h3>Age Group</h3>
+    <label><input type="checkbox" value="0-6">0-6 Months</label>
+    <label><input type="checkbox" value="7-12">7-12 Months</label>
+    <label><input type="checkbox" value="kids">Kids</label>
+    <h3>Clothing Type</h3>
+    <label><input type="checkbox" value="dress">Dress</label>
+    <label><input type="checkbox" value="romper">Romper</label>
+    <label><input type="checkbox" value="tshirt">T-Shirt</label>
+    <label><input type="checkbox" value="shorts">Shorts</label>
+  </aside>
+  <main class="main-content">
+    <div class="sort-bar">
+      <label>Sort by:
+        <select id="sortSelect">
+          <option value="new">New Arrivals</option>
+          <option value="top">Top Selling</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </label>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="flex-container">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <img src="https://via.placeholder.com/50" alt="Logo" style="height:50px;">
+        <span style="font-size:20px;font-weight:bold;">BabyZone</span>
+      </div>
+      <p>123 Baby Street,<br>Chennai, Tamilnadu, 635109<br>Phone: +91-9876543210<br>Email: info@babyzone.com</p>
+    </div>
+    <div>
+      <h3>Top Categories</h3>
+      <ul>
+        <li><a href="all-categories.html">All</a></li>
+        <li><a href="baby-fashion.html">Baby Fashion</a></li>
+        <li><a href="toys.html">Toys</a></li>
+        <li><a href="footwear.html">Footwear</a></li>
+        <li><a href="moms-baby-care.html">Moms & Baby Care</a></li>
+        <li><a href="furniture-bedding.html">Furniture & Bedding</a></li>
+        <li><a href="rental-services.html">Rental Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Customer Support</h3>
+      <ul>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#">🔵</a>
+        <a href="#">🐦</a>
+        <a href="#">📸</a>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:30px;font-size:14px;">
+    &copy; 2025 BabyZone. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+// Baby Fashion Products
+const babyFashion=[
+  {id:1,name:"Baby Dress Pink",price:499,age:"0-6",color:"pink",category:"dress",img:"images/dress5.jpg",new:true,top:true},
+  {id:2,name:"Baby Romper Blue",price:399,age:"0-6",color:"blue",category:"romper",img:"images/dress2.png",new:true,top:true},
+  {id:3,name:"T-Shirt Set",price:299,age:"7-12",color:"yellow",category:"tshirt",img:"images/dress4.jpg",new:false,top:true},
+  {id:4,name:"Shorts Combo",price:350,age:"kids",color:"white",category:"shorts",img:"images/dress2.png",new:true,top:false},
+  {id:5,name:"Frock Green",price:550,age:"7-12",color:"green",category:"dress",img:"images/dress1.jpg",new:true,top:true},
+  {id:6,name:"Romper Red",price:450,age:"0-6",color:"red",category:"romper",img:"images/dress3.jpg",new:false,top:true},
+];
+
+const grid=document.getElementById('productGrid');
+function renderProducts(list){
+  grid.innerHTML="";
+  list.forEach(p=>{
+    const card=document.createElement('div');
+    card.className="product-card";
+    card.innerHTML=`
+      <img src="${p.img}" alt="${p.name}">
+      <h4>${p.name}</h4>
+      <p class="product-meta">Price: ₹${p.price}</p>
+      <p class="product-meta">Age: ${p.age}</p>
+      <p class="product-meta">Category: ${p.category}</p>
+      <p class="product-meta">Colour: <span class="color-dot" style="background:${p.color}"></span></p>
+      <button class="buy-btn" data-id="${p.id}">Buy Now</button>
+      <button class="cart-btn">Add to Cart</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+renderProducts(babyFashion);
+
+// Filters & Sorting
+const sortSelect=document.getElementById('sortSelect');
+sortSelect.addEventListener('change',()=>applyFilters());
+document.querySelectorAll('.sidebar input').forEach(checkbox=>checkbox.addEventListener('change',()=>applyFilters()));
+function applyFilters(){
+  let filtered=[...babyFashion];
+  const checkedBoxes=[...document.querySelectorAll('.sidebar input[type="checkbox"]:checked')].map(i=>i.value);
+  if(checkedBoxes.length){
+    filtered=filtered.filter(p=>checkedBoxes.includes(p.age) || checkedBoxes.includes(p.color) || checkedBoxes.includes(p.category));
+  }
+  if(sortSelect.value==="low") filtered.sort((a,b)=>a.price-b.price);
+  if(sortSelect.value==="high") filtered.sort((a,b)=>b.price-a.price);
+  if(sortSelect.value==="new") filtered.sort((a,b)=>b.new - a.new);
+  if(sortSelect.value==="top") filtered.sort((a,b)=>b.top - a.top);
+  renderProducts(filtered);
+}
+
+// Cart & Buy Now
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('cart-btn')){
+    alert("Item added to cart!");
+    const count=document.querySelector('.cart-count');
+    count.textContent=parseInt(count.textContent)+1;
+  }
+  if(e.target.classList.contains('buy-btn')){
+    const productId=e.target.dataset.id;
+    const product=babyFashion.find(p=>p.id==productId);
+    localStorage.setItem('order',JSON.stringify(product));
+    window.location.href="order-summary.html";
+  }
+});
+
+// LOGIN / REGISTER / LOGOUT
+const loginBtn=document.getElementById('loginBtn');
+const registerBtn=document.getElementById('registerBtn');
+const logoutBtn=document.getElementById('logoutBtn');
+const welcomeUser=document.getElementById('welcomeUser');
+
+function checkLogin(){
+  const user=localStorage.getItem('username');
+  if(user){
+    welcomeUser.style.display='inline';
+    welcomeUser.textContent=`Welcome, ${user}`;
+    loginBtn.style.display='none';
+    registerBtn.style.display='none';
+    logoutBtn.style.display='inline';
+  } else {
+    welcomeUser.style.display='none';
+    loginBtn.style.display='inline';
+    registerBtn.style.display='inline';
+    logoutBtn.style.display='none';
+  }
+}
+
+loginBtn.addEventListener('click',()=>{
+  const username=prompt("Enter username:");
+  const password=prompt("Enter password:");
+  const storedPass=localStorage.getItem(`pass_${username}`);
+  if(storedPass && storedPass===password){
+    localStorage.setItem('username',username);
+    alert("Login successful!");
+    checkLogin();
+  } else {
+    alert("Invalid username or password!");
+  }
+});
+
+registerBtn.addEventListener('click',()=>{
+  const username=prompt("Enter new username:");
+  const password=prompt("Enter new password:");
+  if(username && password){
+    localStorage.setItem(`pass_${username}`,password);
+    localStorage.setItem('username',username);
+    alert("Registration successful!");
+    checkLogin();
+  }
+});
+
+logoutBtn.addEventListener('click',()=>{
+  localStorage.removeItem('username');
+  alert("Logged out successfully!");
+  checkLogin();
+});
+
+checkLogin();
+</script>
+
+</body>
+</html>

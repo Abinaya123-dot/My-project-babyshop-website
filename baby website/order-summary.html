@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BabyZone - Checkout</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}
+body{background:#f4f4f9;color:#333;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{cursor:pointer;}
+
+/* --- Navbar --- */
+.navbar{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:15px 30px;box-shadow:0 2px 5px rgba(0,0,0,0.1);flex-wrap:wrap;}
+.logo{display:flex;align-items:center;font-size:22px;font-weight:bold;color:#FF69B4;}
+.logo img{height:40px;margin-right:10px;}
+nav ul{display:flex;gap:20px;list-style:none;align-items:center;flex-wrap:wrap;}
+nav ul li a.active{color:#FF69B4;font-weight:bold;}
+
+/* --- Container --- */
+.container{max-width:1000px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+h2{text-align:center;color:#FF69B4;margin-bottom:20px;}
+.flex-container{display:flex;gap:20px;flex-wrap:wrap;}
+.left,.right{flex:1;min-width:300px;}
+
+/* Product Card */
+.product-card{display:flex;gap:20px;align-items:center;padding:15px;border:1px solid #ddd;border-radius:10px;margin-bottom:20px;}
+.product-card img{width:120px;border-radius:8px;cursor:pointer;}
+.product-info h4{margin-bottom:5px;}
+.product-info p{margin:3px 0;color:#555;}
+.qty-controls{display:flex;align-items:center;gap:10px;margin-top:10px;}
+.qty-controls button{width:30px;height:30px;border-radius:50%;background:#FF69B4;color:#fff;font-size:18px;line-height:1;border:none;}
+.qty-controls span{font-weight:bold;font-size:18px;}
+
+/* --- Summary --- */
+.summary-box{border:1px solid #ddd;border-radius:10px;padding:15px;margin-top:15px;background:#fafafa;}
+.summary-box h3{color:#FF69B4;margin-bottom:10px;}
+.summary-row{display:flex;justify-content:space-between;margin:6px 0;}
+.summary-row strong{color:#333;}
+
+/* --- Image Modal --- */
+#imgModal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;}
+#imgModal img{max-width:90%;max-height:80%;border-radius:10px;}
+#imgModal span{position:absolute;top:20px;right:40px;font-size:30px;color:#fff;cursor:pointer;}
+
+/* --- Checkout Form --- */
+form{display:flex;flex-direction:column;gap:15px;}
+input,select,textarea{padding:8px;border:1px solid #ccc;border-radius:5px;width:100%;}
+button{padding:10px;background:#FF69B4;color:#fff;font-size:16px;border:none;border-radius:5px;}
+button:hover{background:#ff1493;}
+
+/* --- Confirmation --- */
+.confirm-box{text-align:center;padding:40px;display:none;}
+.tick-circle{width:100px;height:100px;border-radius:50%;background:#FFD700;display:flex;justify-content:center;align-items:center;margin:0 auto 20px;font-size:60px;color:#fff;font-weight:bold;}
+.confirm-box h2{margin-bottom:10px;}
+.confirm-box p{font-size:18px;}
+
+/* --- Track --- */
+.track-section{margin-top:30px;padding:15px;border:1px solid #ddd;border-radius:10px;background:#fff;display:none;}
+.track-section h3{color:#FF69B4;margin-bottom:10px;}
+.status-step{margin:10px 0;}
+.status-step span{font-weight:bold;}
+.canceled-message{color:red;font-weight:bold;margin-top:10px;}
+.reset-btn{margin-top:10px;background:#FFD700;color:#fff;}
+.reset-btn:hover{background:#ffbf00;}
+
+/* --- Footer --- */
+footer{background:#FF69B4;color:#fff;padding:40px 20px;margin-top:40px;}
+footer h3{margin-bottom:10px;}
+footer ul{list-style:none;padding:0;line-height:2;}
+footer a{color:#fff;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+footer .flex-container{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;}
+footer .social-icons a{font-size:24px;margin-right:15px;color:#fff;}
+footer .social-icons a:hover{color:#FFD700;}
+
+/* --- Responsive --- */
+@media(max-width:768px){
+  .navbar{flex-direction:column;align-items:flex-start;}
+  nav ul{gap:10px;}
+  .flex-container{flex-direction:column;}
+  footer .flex-container{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+  <div class="logo"><img src="images/logo.png" alt="logo"> BabyZone</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="category.html">Category</a></li>
+      <li><a href="forum.html">Forum</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>Order & Checkout</h2>
+  <div class="flex-container">
+    <!-- Left: Product Summary -->
+    <div class="left" id="productSummary"></div>
+
+    <!-- Right: Checkout + Confirmation -->
+    <div class="right">
+      <div id="checkout-section">
+        <h3 style="color:#FF69B4;">Shipping Address</h3>
+        <form id="checkoutForm">
+          <input type="text" id="name" placeholder="Full Name" required>
+          <input type="email" id="email" placeholder="Email" required>
+          <input type="tel" id="phone" placeholder="Phone Number" required>
+          <textarea id="address" placeholder="Full Address with Pincode" required></textarea>
+          <select id="payment" required>
+            <option value="">Select Payment Method</option>
+            <option value="card">Credit/Debit Card</option>
+            <option value="upi">UPI</option>
+            <option value="cod">Cash on Delivery</option>
+          </select>
+          <button type="submit">Place Order</button>
+        </form>
+      </div>
+
+      <div id="confirmation-section" class="confirm-box">
+        <div class="tick-circle">✓</div>
+        <h2>Order Confirmed!</h2>
+        <p>Thank you for shopping with us.</p>
+        <p id="orderId"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track Order -->
+  <div class="track-section" id="trackSection">
+    <h3>Track Your Order</h3>
+    <p>Order ID: <span id="trackOrderId"></span></p>
+    <div class="status-step">Placed: <span id="datePlaced"></span></div>
+    <div class="status-step">Dispatched: <span id="dateDispatched"></span></div>
+    <div class="status-step">Delivered: <span id="dateDelivered"></span></div>
+    <button id="cancelOrderBtn">Cancel Order</button>
+    <div id="canceledMsg" class="canceled-message">Order has been canceled!</div>
+    <button id="resetOrderBtn" class="reset-btn">Reset Order</button>
+  </div>
+</div>
+
+<!-- Image Modal -->
+<div id="imgModal">
+  <span id="closeModal">&times;</span>
+  <img id="modalImg" src="">
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="flex-container">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <img src="images/logo.png" alt="Logo" style="height:50px;">
+        <span style="font-size:20px;font-weight:bold;">BabyZone</span>
+      </div>
+      <p>123 Baby Street,<br>Chennai, Tamilnadu, 635109<br>Phone: +91-9876543210<br>Email: info@babyzone.com</p>
+    </div>
+    <div>
+      <h3>Top Categories</h3>
+      <ul>
+        <li><a href="all-categories.html">All</a></li>
+        <li><a href="baby-fashion.html">Baby Fashion</a></li>
+        <li><a href="toys.html">Toys</a></li>
+        <li><a href="footwear.html">Footwear</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Customer Support</h3>
+      <ul>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#">🔵</a>
+        <a href="#">🐦</a>
+        <a href="#">📸</a>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:30px;font-size:14px;">
+    &copy; 2025 BabyZone. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+// Load product from localStorage
+const product = JSON.parse(localStorage.getItem('order')) || {name:"Baby Toy", price:500, img:"https://via.placeholder.com/120"};
+const summaryDiv = document.getElementById('productSummary');
+let quantity = 1;
+
+function renderSummary(){
+  const subtotal = product.price * quantity;
+  const gst = Math.round(subtotal * 0.18);
+  const shipping = 50;
+  const grandTotal = subtotal + gst + shipping;
+
+  summaryDiv.innerHTML=`
+    <div class="product-card">
+      <img src="${product.img}" alt="${product.name}" id="prodImg">
+      <div class="product-info">
+        <h4>${product.name}</h4>
+        <p>Price: ₹${product.price}</p>
+        <div class="qty-controls">
+          <button id="decrease">-</button>
+          <span id="qty">${quantity}</span>
+          <button id="increase">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="summary-box">
+      <h3>Order Summary</h3>
+      <div class="summary-row"><span>Subtotal</span><span>₹<span id="subtotal">${subtotal}</span></span></div>
+      <div class="summary-row"><span>GST (18%)</span><span>₹<span id="gst">${gst}</span></span></div>
+      <div class="summary-row"><span>Shipping</span><span>₹<span id="shipping">${shipping}</span></span></div>
+      <div class="summary-row"><strong>Total</strong><strong>₹<span id="grandTotal">${grandTotal}</span></strong></div>
+    </div>
+  `;
+
+  document.getElementById('increase').onclick=()=>{ quantity++; updateSummary(); };
+  document.getElementById('decrease').onclick=()=>{ if(quantity>1){quantity--; updateSummary();} };
+  document.getElementById('prodImg').onclick=()=>{document.getElementById('imgModal').style.display='flex';document.getElementById('modalImg').src=product.img;};
+}
+function updateSummary(){
+  document.getElementById('qty').innerText=quantity;
+  const subtotal = product.price * quantity;
+  const gst = Math.round(subtotal * 0.18);
+  const shipping = 50;
+  const grandTotal = subtotal + gst + shipping;
+  document.getElementById('subtotal').innerText=subtotal;
+  document.getElementById('gst').innerText=gst;
+  document.getElementById('grandTotal').innerText=grandTotal;
+}
+renderSummary();
+
+// Close Modal
+document.getElementById('closeModal').onclick=()=>{ document.getElementById('imgModal').style.display='none'; };
+
+// Checkout Form
+const form = document.getElementById('checkoutForm');
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const phone = document.getElementById('phone').value;
+  const address = document.getElementById('address').value;
+  const payment = document.getElementById('payment').value;
+
+  if(name && email && phone && address && payment){
+    const orderId = 'ORD'+Math.floor(Math.random()*10000);
+    document.getElementById('orderId').textContent = "Your Order ID: " + orderId;
+
+    document.getElementById('checkout-section').style.display="none";
+    document.getElementById('confirmation-section').style.display="block";
+
+    // Track order dates
+    const today = new Date();
+    document.getElementById('trackOrderId').innerText=orderId;
+    document.getElementById('datePlaced').innerText=today.toLocaleDateString();
+    document.getElementById('dateDispatched').innerText=new Date(today.getTime()+2*86400000).toLocaleDateString();
+    document.getElementById('dateDelivered').innerText=new Date(today.getTime()+5*86400000).toLocaleDateString();
+    document.getElementById('trackSection').style.display="block";
+    document.getElementById('canceledMsg').style.display="none";
+  }
+});
+
+// Cancel + Reset
+document.getElementById('cancelOrderBtn').onclick=()=>{
+  document.getElementById('canceledMsg').style.display="block";
+  alert("Order canceled successfully!");
+};
+document.getElementById('resetOrderBtn').onclick=()=>{
+  location.reload();
+};
+</script>
+</body>
+</html>

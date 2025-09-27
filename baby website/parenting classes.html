@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BabyZone - Parenting Classes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;}
+body{background:#f4f4f9;color:#333;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{cursor:pointer;}
+/* --- Top Banner --- */
+.top-banner{
+  background:#FFD700;
+  text-align:center;
+  padding:10px;
+  font-weight:bold;
+  position:relative;
+}
+.top-banner .shop-now{
+  margin-left:15px;
+  padding:6px 12px;
+  background:#FF69B4;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.top-banner .shop-now:hover{
+  background:#ff1493;
+}
+/* Navbar */
+.navbar{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:15px 30px;box-shadow:0 2px 5px rgba(0,0,0,0.1);flex-wrap:wrap;}
+.logo{display:flex;align-items:center;font-size:22px;font-weight:bold;color:#FF69B4;}
+.logo img{height:40px;margin-right:10px;}
+.search-bar{display:flex;align-items:center;gap:5px;margin:10px 0;}
+.search-bar input{padding:6px 10px;border:1px solid #ccc;border-radius:4px;}
+.search-bar button{padding:6px 10px;border:none;background:#FFD700;border-radius:4px;}
+nav ul{display:flex;gap:20px;list-style:none;align-items:center;flex-wrap:wrap;}
+nav ul li a.active{color:#FF69B4;font-weight:bold;}
+
+/* Category Navbar */
+.category-navbar{background:#FF69B4;padding:10px 20px;}
+.category-navbar ul{display:flex;gap:15px;list-style:none;justify-content:center;flex-wrap:wrap;}
+.category-navbar ul li a{color:#fff;font-weight:500;}
+.category-navbar ul li a:hover{text-decoration:underline;}
+
+/* Parenting Classes Slideshow */
+.parenting-section{max-width:1200px;margin:40px auto;padding:0 20px;}
+.parenting-section h2{color:#FF69B4;margin-bottom:30px;text-align:center;}
+.slideshow-container{position:relative;overflow:hidden;}
+.slides{display:flex;transition:transform 0.5s ease-in-out;}
+.slide{min-width:100%;box-sizing:border-box;padding:20px;display:flex;gap:20px;justify-content:space-around;flex-wrap:wrap;}
+.class-box{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);width:250px;text-align:center;}
+.class-box img{width:100%;border-radius:10px;margin-bottom:10px;}
+.class-box h3{color:#FF69B4;margin-bottom:10px;}
+.class-box p{margin-bottom:10px;}
+.class-box button{background:#FFD700;color:#fff;padding:10px 15px;border:none;border-radius:6px;font-size:14px;cursor:pointer;}
+
+/* Slideshow Navigation Buttons */
+.prev, .next{position:absolute;top:50%;transform:translateY(-50%);background:#FF69B4;color:#fff;padding:10px;border:none;border-radius:50%;cursor:pointer;font-size:18px;}
+.prev{left:10px;} .next{right:10px;}
+
+/* Workshops Section */
+.workshop-section{max-width:1200px;margin:60px auto;padding:0 20px;}
+.workshop-section h2{color:#FF69B4;margin-bottom:30px;text-align:center;}
+.workshop-boxes{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+.workshop-box{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);width:300px;text-align:center;}
+.workshop-box img{width:100%;border-radius:10px;margin-bottom:10px;}
+.workshop-box h3{color:#FF69B4;margin-bottom:5px;}
+.workshop-box p{margin-bottom:10px;}
+.workshop-box button{background:#FF69B4;color:#fff;padding:10px 15px;border:none;border-radius:6px;font-size:14px;cursor:pointer;}
+
+/* Modal Form */
+.modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;overflow:auto;background:rgba(0,0,0,0.5);}
+.modal-content{background:#fff;margin:10% auto;padding:20px;border-radius:10px;width:90%;max-width:400px;position:relative;}
+.close-btn{position:absolute;top:10px;right:15px;font-size:22px;font-weight:bold;color:#333;cursor:pointer;}
+.modal-content input{width:100%;padding:10px;margin:10px 0;border:1px solid #ccc;border-radius:6px;}
+.modal-content button{background:#FF69B4;color:#fff;padding:10px 15px;border:none;border-radius:6px;font-size:14px;cursor:pointer;width:100%;}
+
+/* Footer */
+footer{background:#FF69B4;color:#fff;padding:40px 20px;}
+footer h3{margin-bottom:10px;}
+footer ul{list-style:none;padding:0;line-height:2;}
+footer a{color:#fff;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+footer .flex-container{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;}
+footer .social-icons a{font-size:24px;margin-right:15px;color:#fff;}
+footer .social-icons a:hover{color:#FFD700;}
+footer .copy{margin-top:30px;text-align:center;font-size:14px;}
+
+/* Responsive */
+@media(max-width:768px){
+  .navbar{flex-direction:column;align-items:flex-start;}
+  nav ul{gap:10px;}
+  .category-navbar ul{flex-direction:column;align-items:center;}
+  .slides{flex-direction:column;}
+  .class-box, .workshop-box{width:90%;}
+}
+</style>
+</head>
+<body>
+<!-- Top Banner -->
+<div class="top-banner">
+  👶📚 Learn, grow, and bond! Join our Parenting Classes to support your journey as a parent. 
+  <button class="shop-now">Shop Now</button>
+</div>
+<!-- Navbar -->
+<header class="navbar">
+  <div class="logo"><img src="images/logo.png" alt="logo"> BabyZone</div>
+  <div class="search-bar">
+    <input type="text" placeholder="Search products...">
+    <button class="mic">🎤</button>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="forum.html">Forum</a></li>
+      <li><a href="parenting classes.html" class="active">Parenting Classes</a></li>
+      <li><a href="#" id="loginBtn">Login</a></li>
+      <li><a href="#" id="registerBtn">Register</a></li>
+      <li><a href="#" id="welcomeUser" style="display:none;font-weight:bold;"></a></li>
+      <li><a href="#" id="logoutBtn" style="display:none;">Logout</a></li>
+      <li><a href="#">Cart 🛒 <span class="cart-count">0</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Category Navbar -->
+<div class="category-navbar">
+  <ul>
+    <li><a href="all-categories.html">All Category</a></li>
+    <li><a href="baby-fashion.html">Baby Fashion</a></li>
+    <li><a href="toys.html">Toys</a></li>
+    <li><a href="footwear.html">Footwear</a></li>
+    <li><a href="moms-baby-care.html">Moms & Baby Care</a></li>
+    <li><a href="furniture-bedding.html">Furniture & Bedding</a></li>
+    <li><a href="rental-services.html">Rental Services</a></li>
+  </ul>
+</div>
+
+<!-- Parenting Classes Section -->
+<section class="parenting-section">
+  <h2>Parenting Classes</h2>
+  <div class="slideshow-container">
+    <div class="slides" id="slides">
+      <div class="slide">
+        <div class="class-box">
+          <img src="images/blog.webp" alt="Child Development">
+          <h3>Child Development</h3>
+          <p>Start Date: Aug 21, 2025<br>Duration: 10 days</p>
+          <button class="register-class">Join Class</button>
+        </div>
+        <div class="class-box">
+          <img src="images/about1.jpg" alt="Parenting Techniques">
+          <h3>Parenting Techniques</h3>
+          <p>Start Date: Aug 23, 2025<br>Duration: 10 days</p>
+          <button class="register-class">Join Class</button>
+        </div>
+        <div class="class-box">
+          <img src="images/bed3.jpg" alt="Parenting Techniques 30 days">
+          <h3>Parenting Techniques</h3>
+          <p>Start Date: Aug 25, 2025<br>Duration: 30 days</p>
+          <button class="register-class">Join Class</button>
+        </div>
+      </div>
+      <div class="slide">
+        <div class="class-box">
+          <img src="images/review3.jpg" alt="Discipline">
+          <h3>Discipline</h3>
+          <p>Start Date: Aug 29, 2025<br>Duration: 10 days</p>
+          <button class="register-class">Join Class</button>
+        </div>
+        <div class="class-box">
+          <img src="images/bed2.jpg" alt="Parenting Techniques 20 days">
+          <h3>Parenting Techniques</h3>
+          <p>Start Date: Aug 15, 2025<br>Duration: 20 days</p>
+          <button class="register-class">Join Class</button>
+        </div>
+        <div class="class-box">
+          <img src="images/blog.webp" alt="Child Development 30 days">
+          <h3>Child Development</h3>
+          <p>Start Date: Aug 22, 2025<br>Duration: 30 days</p>
+          <button class="register-class">Join Class</button>
+        </div>
+      </div>
+    </div>
+    <button class="prev" onclick="prevSlide()">❮</button>
+    <button class="next" onclick="nextSlide()">❯</button>
+  </div>
+</section>
+
+<!-- Modal Form -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h3>Register for Class</h3>
+    <input type="text" id="userName" placeholder="Enter your name">
+    <input type="text" id="userPhone" placeholder="Enter your phone number">
+    <button id="submitBtn">Submit</button>
+  </div>
+</div>
+
+<!-- Workshops Section -->
+<section class="workshop-section">
+  <h2>Workshops</h2>
+  <div class="workshop-boxes">
+    <div class="workshop-box">
+      <img src="images/review2.jpg" alt="Child Care Workshop">
+      <h3>Child Care</h3>
+      <p>By: Dr. Smith, Senior Doctor<br>Date: Wed Aug 24, 2025<br>Time: 10am - 1pm</p>
+      <button class="register-class">Register</button>
+    </div>
+    <div class="workshop-box">
+      <img src="images/review1.webp" alt="First Step with Baby">
+      <h3>First Step with Baby</h3>
+      <p>By: Dr. Johnson, Senior Doctor<br>Date: Wed Aug 26, 2025<br>Time: 10am - 1pm</p>
+      <button class="register-class">Register</button>
+    </div>
+    <div class="workshop-box">
+      <img src="images/review2.jpg" alt="Arts of Baby Handling">
+      <h3>The Arts of Baby Handling</h3>
+      <p>By: Dr. Williams, Senior Doctor<br>Date: Wed Aug 23, 2025<br>Time: 10am - 1pm</p>
+      <button class="register-class">Register</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="flex-container">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <img src="images/logo.png" alt="Logo" style="height:50px;">
+        <span style="font-size:20px;font-weight:bold;">BabyZone</span>
+      </div>
+      <p>123 Baby Street,<br>Chennai, Tamilnadu, 635109<br>Phone: +91-9876543210<br>Email: info@babyzone.com</p>
+    </div>
+    <div>
+      <h3>Top Categories</h3>
+      <ul>
+        <li><a href="about.html">All</a></li>
+        <li><a href="baby-fashion.html">Baby Fashion</a></li>
+        <li><a href="toys.html">Toys</a></li>
+        <li><a href="footwear.html">Footwear</a></li>
+        <li><a href="moms-baby-care.html">Moms & Baby Care</a></li>
+        <li><a href="furniture-bedding.html">Furniture & Bedding</a></li>
+        <li><a href="rental-services.html">Rental Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Customer Support</h3>
+      <ul>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#">🔵</a>
+        <a href="#">🐦</a>
+        <a href="#">📸</a>
+      </div>
+    </div>
+  </div>
+  <div class="copy">&copy; 2025 BabyZone. All Rights Reserved.</div>
+</footer>
+
+<script>
+// Login/Logout Logic
+let username = localStorage.getItem('username');
+function updateLoginStatus(){
+  if(username){
+    document.getElementById('loginBtn').style.display = 'none';
+    document.getElementById('registerBtn').style.display = 'none';
+    document.getElementById('welcomeUser').style.display = 'inline';
+    document.getElementById('welcomeUser').innerText = `Welcome, ${username}`;
+    document.getElementById('logoutBtn').style.display = 'inline';
+  } else {
+    document.getElementById('loginBtn').style.display = 'inline';
+    document.getElementById('registerBtn').style.display = 'inline';
+    document.getElementById('welcomeUser').style.display = 'none';
+    document.getElementById('logoutBtn').style.display = 'none';
+  }
+}
+updateLoginStatus();
+document.getElementById('loginBtn').addEventListener('click', ()=>{
+  let user = prompt("Enter username to login:");
+  if(user){ localStorage.setItem('username', user); username=user; updateLoginStatus(); }
+});
+document.getElementById('registerBtn').addEventListener('click', ()=>{
+  let user = prompt("Enter username to register:");
+  if(user){ localStorage.setItem('username', user); username=user; updateLoginStatus(); }
+});
+document.getElementById('logoutBtn').addEventListener('click', ()=>{ localStorage.removeItem('username'); username=null; updateLoginStatus(); });
+
+// Slideshow Logic
+let slideIndex = 0;
+const slides = document.getElementById('slides');
+function showSlide(index){
+  const totalSlides = slides.children.length;
+  if(index>=totalSlides) slideIndex=0;
+  if(index<0) slideIndex=totalSlides-1;
+  slides.style.transform = `translateX(-${slideIndex*100}%)`;
+}
+function nextSlide(){ slideIndex++; showSlide(slideIndex); }
+function prevSlide(){ slideIndex--; showSlide(slideIndex); }
+
+// Automatic Slide
+setInterval(()=>{nextSlide();}, 4000);
+
+// Modal Form
+const modal = document.getElementById('modal');
+const closeBtn = document.querySelector('.close-btn');
+document.querySelectorAll('.register-class').forEach(btn=>{
+  btn.addEventListener('click', ()=>{ modal.style.display='block'; });
+});
+closeBtn.onclick = ()=>{ modal.style.display='none'; }
+window.onclick = (e)=>{ if(e.target==modal) modal.style.display='none'; }
+
+document.getElementById('submitBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('userName').value;
+  const phone = document.getElementById('userPhone').value;
+  if(name && phone){
+    alert(`Thank you ${name} for registering!`);
+    document.getElementById('userName').value='';
+    document.getElementById('userPhone').value='';
+    modal.style.display='none';
+  } else {
+    alert('Please enter both name and phone number.');
+  }
+});
+</script>
+</body>
+</html>
